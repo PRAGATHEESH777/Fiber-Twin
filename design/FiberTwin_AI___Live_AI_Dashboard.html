@@ -1,0 +1,603 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FiberTwin AI — Live Fault Localization Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="741fafd7f3e79dae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#0D7A5F',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F7EA',
+        'on-success-container': '#064E3B',
+        'light-primary': '#00666C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#008189',
+        'light-on-primary-container': '#F4FEFF',
+        'light-secondary': '#575C82',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CDD1FE',
+        'light-on-secondary-container': '#54597F',
+        'light-tertiary': '#7B5500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#9B6C00',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FAFA',
+        'light-on-background': '#171C1D',
+        'light-surface': '#F6FAFA',
+        'light-surface-dim': '#D6DBDB',
+        'light-surface-bright': '#F6FAFA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F4F4',
+        'light-surface-container': '#EAEFEF',
+        'light-surface-container-high': '#E4E9E9',
+        'light-surface-container-highest': '#DFE3E3',
+        'light-on-surface': '#171C1D',
+        'light-surface-variant': '#D8E5E6',
+        'light-on-surface-variant': '#3D494A',
+        'light-outline': '#6D797A',
+        'light-outline-variant': '#BCC9CA',
+        'light-inverse-surface': '#2C3132',
+        'light-inverse-on-surface': '#EDF2F2',
+        'light-inverse-primary': '#69D6DF',
+        'dark-primary': '#69D6DF',
+        'dark-on-primary': '#00363A',
+        'dark-primary-container': '#239FA8',
+        'dark-on-primary-container': '#002123',
+        'dark-secondary': '#BFC4F0',
+        'dark-on-secondary': '#292E51',
+        'dark-secondary-container': '#3F4469',
+        'dark-on-secondary-container': '#AEB2DE',
+        'dark-tertiary': '#FFBA36',
+        'dark-on-tertiary': '#432C00',
+        'dark-tertiary-container': '#BF8600',
+        'dark-on-tertiary-container': '#2A1A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1415',
+        'dark-on-background': '#DFE3E3',
+        'dark-surface': '#0F1415',
+        'dark-surface-dim': '#0F1415',
+        'dark-surface-bright': '#353A3A',
+        'dark-surface-container-lowest': '#0A0F10',
+        'dark-surface-container-low': '#171C1D',
+        'dark-surface-container': '#1B2121',
+        'dark-surface-container-high': '#262B2B',
+        'dark-surface-container-highest': '#303636',
+        'dark-on-surface': '#DFE3E3',
+        'dark-surface-variant': '#3D494A',
+        'dark-on-surface-variant': '#BCC9CA',
+        'dark-outline': '#879394',
+        'dark-outline-variant': '#3D494A',
+        'dark-inverse-surface': '#DFE3E3',
+        'dark-inverse-on-surface': '#2C3132',
+        'dark-inverse-primary': '#00696F',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Armata"', 'sans-serif'],
+        'headline': ['"Armata"', 'sans-serif'],
+        'title': ['"Agdasima"', 'sans-serif'],
+        'body': ['"Agdasima"', 'sans-serif'],
+        'label': ['"Agdasima"', 'sans-serif'],
+        'mono': ['"Ubuntu Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Armata&amp;family=Agdasima:wght@400;700&amp;family=Ubuntu+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- NOC Workbench Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../fibertwin-showcase/FiberTwinShowcase.html" class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Showcase</span>
+          </a>
+          <span class="h-5 w-px bg-light-outline-variant" aria-hidden="true"></span>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">monitoring</span>
+            </span>
+            <h1 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">FiberTwin AI Workbench</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm" data-design-text-token="mono-sm">
+            SIMULATED PON · 1:32
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-sm" data-design-text-token="label-sm">
+            BENCH POF LINKED
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
+
+      <!-- Demo Sequence Scenario Bar -->
+      <section aria-label="Demo sequence controls" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant mr-gutter-xs" data-design-text-token="label-sm">DEMO SEQUENCE:</span>
+          <button type="button" data-noc-scenario="healthy" class="noc-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+            1. Healthy PON
+          </button>
+          <button type="button" data-noc-scenario="branch" class="noc-btn px-gutter-md py-gutter-xs rounded-full border border-light-primary bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+            2. Branch B2 Bend (0.08 dB)
+          </button>
+          <button type="button" data-noc-scenario="drop" class="noc-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+            3. Single-ONT Drop
+          </button>
+          <button type="button" data-noc-scenario="pof" class="noc-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+            4. POF Bench Bend
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+          <span data-design-text-token="mono-sm">POLL: 1.0 Hz</span>
+          <span data-design-text-token="mono-sm">WINDOW: 20 SAMPLES</span>
+          <span data-design-text-token="mono-sm">FA CALIB: 1%</span>
+        </div>
+      </section>
+
+      <!-- Main 12-Column NOC Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+
+        <!-- Left / Center 8 Columns: PON Topology + Time-Series Trace -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+
+          <!-- Top Telemetry Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+            <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+              <div class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">ACTIVE ONTs</div>
+              <div class="font-mono text-headline-md text-light-on-surface tabular-nums mt-gutter-xs" data-design-text-token="headline-md">32 / 32</div>
+            </div>
+            <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+              <div class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">TOP-1 MATCH SCORE</div>
+              <div id="noc-score-kpi" class="font-mono text-headline-md text-light-error tabular-nums mt-gutter-xs" data-design-text-token="headline-md">92%</div>
+            </div>
+            <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+              <div class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">MEDIAN LATENCY</div>
+              <div id="noc-latency-kpi" class="font-mono text-headline-md text-light-primary tabular-nums mt-gutter-xs" data-design-text-token="headline-md">8.0 s</div>
+            </div>
+            <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+              <div class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">POF SENSOR ADC</div>
+              <div id="noc-pof-kpi" class="font-mono text-headline-md text-light-tertiary tabular-nums mt-gutter-xs" data-design-text-token="headline-md">2,840</div>
+            </div>
+          </div>
+
+          <!-- Interactive 1:32 PON Topology Map -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">1:32 Two-Stage PON Topology Graph</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">OLT -&gt; 1:4 Primary Splitter -&gt; Four 1:8 Secondary Splitters -&gt; 32 ONT Endpoints</p>
+              </div>
+              <span id="noc-map-status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm" data-design-text-token="label-sm">
+                SEG-BR-02 LOCALIZED
+              </span>
+            </header>
+
+            <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md">
+              <svg viewBox="0 0 720 260" class="w-full h-auto" role="img" aria-label="1:32 PON topology map">
+                <!-- Feeder -->
+                <line id="noc-feeder" x1="82" y1="130" x2="210" y2="130" stroke="#00666C" stroke-width="5" stroke-linecap="round"></line>
+                <text x="146" y="118" text-anchor="middle" fill="#3D494A" font-family="Ubuntu Mono, monospace" font-size="11">SEG-FD-01</text>
+
+                <!-- 4 Branches -->
+                <line id="noc-b1" x1="250" y1="130" x2="400" y2="42" stroke="#00666C" stroke-width="3" stroke-linecap="round"></line>
+                <line id="noc-b2" x1="250" y1="130" x2="400" y2="100" stroke="#BA1A1A" stroke-width="5" stroke-linecap="round"></line>
+                <line id="noc-b3" x1="250" y1="130" x2="400" y2="160" stroke="#00666C" stroke-width="3" stroke-linecap="round"></line>
+                <line id="noc-b4" x1="250" y1="130" x2="400" y2="218" stroke="#00666C" stroke-width="3" stroke-linecap="round"></line>
+
+                <!-- OLT -->
+                <rect x="18" y="106" width="64" height="48" rx="8" fill="#40456A"></rect>
+                <text x="50" y="134" text-anchor="middle" fill="#FFFFFF" font-family="Ubuntu Mono, monospace" font-size="13" font-weight="700">OLT-01</text>
+
+                <!-- 1:4 Splitter -->
+                <polygon points="206,108 254,130 206,152" fill="#00666C"></polygon>
+                <text x="228" y="168" text-anchor="middle" fill="#3D494A" font-family="Ubuntu Mono, monospace" font-size="11">1:4 Split</text>
+
+                <!-- Secondary Splitters -->
+                <rect x="400" y="26" width="68" height="32" rx="6" fill="#FFFFFF" stroke="#BCC9CA" stroke-width="1.5"></rect>
+                <text x="434" y="46" text-anchor="middle" fill="#171C1D" font-family="Ubuntu Mono, monospace" font-size="11">B1 (1:8)</text>
+
+                <rect id="noc-node-b2" x="400" y="84" width="68" height="32" rx="6" fill="#FFDAD6" stroke="#BA1A1A" stroke-width="2"></rect>
+                <text x="434" y="104" text-anchor="middle" fill="#93000A" font-family="Ubuntu Mono, monospace" font-size="11" font-weight="700">B2 (1:8)</text>
+
+                <rect x="400" y="144" width="68" height="32" rx="6" fill="#FFFFFF" stroke="#BCC9CA" stroke-width="1.5"></rect>
+                <text x="434" y="164" text-anchor="middle" fill="#171C1D" font-family="Ubuntu Mono, monospace" font-size="11">B3 (1:8)</text>
+
+                <rect x="400" y="202" width="68" height="32" rx="6" fill="#FFFFFF" stroke="#BCC9CA" stroke-width="1.5"></rect>
+                <text x="434" y="222" text-anchor="middle" fill="#171C1D" font-family="Ubuntu Mono, monospace" font-size="11">B4 (1:8)</text>
+
+                <!-- Optional Amber ESP32 POF Node -->
+                <rect id="noc-pof-box" x="390" y="120" width="88" height="18" rx="9" fill="#7B5500"></rect>
+                <text x="434" y="132" text-anchor="middle" fill="#FFFFFF" font-family="Ubuntu Mono, monospace" font-size="10" font-weight="700">POF + ESP32</text>
+
+                <!-- ONT Groups -->
+                <line x1="468" y1="42" x2="535" y2="42" stroke="#BCC9CA" stroke-width="2"></line>
+                <circle cx="545" cy="42" r="8" fill="#0D7A5F"></circle>
+                <text x="562" y="46" fill="#3D494A" font-family="Ubuntu Mono, monospace" font-size="11">ONT 01-08 · z=0.31</text>
+
+                <line id="noc-drop-b2" x1="468" y1="100" x2="535" y2="100" stroke="#BA1A1A" stroke-width="2.5"></line>
+                <circle id="noc-ont-b2" cx="545" cy="100" r="8" fill="#BA1A1A"></circle>
+                <text id="noc-ont-b2-txt" x="562" y="104" fill="#93000A" font-family="Ubuntu Mono, monospace" font-size="11" font-weight="700">ONT 09-16 · z=4.18</text>
+
+                <line x1="468" y1="160" x2="535" y2="160" stroke="#BCC9CA" stroke-width="2"></line>
+                <circle id="noc-ont-b3" cx="545" cy="160" r="8" fill="#0D7A5F"></circle>
+                <text id="noc-ont-b3-txt" x="562" y="164" fill="#3D494A" font-family="Ubuntu Mono, monospace" font-size="11">ONT 17-24 · z=0.24</text>
+
+                <line x1="468" y1="218" x2="535" y2="218" stroke="#BCC9CA" stroke-width="2"></line>
+                <circle cx="545" cy="218" r="8" fill="#0D7A5F"></circle>
+                <text x="562" y="222" fill="#3D494A" font-family="Ubuntu Mono, monospace" font-size="11">ONT 25-32 · z=0.38</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Optical Power Z-Score & POF Trace -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Sliding-Window Variance Z-Score &amp; POF Trace (120 s)</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Disturbance injected at t = 60 s; localized within 8 s median latency.</p>
+              </div>
+              <div class="flex items-center gap-gutter-md font-mono text-mono-sm">
+                <span class="text-light-error" data-design-text-token="mono-sm">● Branch B2 Z-Score</span>
+                <span class="text-light-tertiary" data-design-text-token="mono-sm">● POF Intensity</span>
+              </div>
+            </header>
+
+            <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md">
+              <svg viewBox="0 0 700 160" class="w-full h-auto" role="img" aria-label="120 second optical power z-score time series">
+                <!-- Grid lines -->
+                <line x1="40" y1="30" x2="680" y2="30" stroke="#BCC9CA" stroke-dasharray="4 4" stroke-width="1"></line>
+                <line x1="40" y1="80" x2="680" y2="80" stroke="#BCC9CA" stroke-dasharray="4 4" stroke-width="1"></line>
+                <line x1="40" y1="130" x2="680" y2="130" stroke="#6D797A" stroke-width="1"></line>
+                <!-- t=60s marker -->
+                <line x1="360" y1="15" x2="360" y2="130" stroke="#40456A" stroke-dasharray="3 3" stroke-width="1.5"></line>
+                <text x="366" y="25" fill="#40456A" font-family="Ubuntu Mono, monospace" font-size="11">t=60s Fault Onset</text>
+                <!-- Threshold -->
+                <line x1="40" y1="62" x2="680" y2="62" stroke="#00666C" stroke-dasharray="6 3" stroke-width="1"></line>
+                <text x="44" y="56" fill="#00666C" font-family="Ubuntu Mono, monospace" font-size="10">1% FA Threshold</text>
+
+                <!-- Z-Score Trace -->
+                <polyline id="noc-trace-z" fill="none" stroke="#BA1A1A" stroke-width="2.5" points="40,118 120,115 200,120 280,114 355,117 375,78 400,38 450,32 520,35 600,30 680,33"></polyline>
+                <!-- POF Trace (Amber) -->
+                <polyline id="noc-trace-pof" fill="none" stroke="#7B5500" stroke-width="2" points="40,124 120,122 200,125 280,123 360,124 440,121 520,123 600,122 680,124"></polyline>
+
+                <text x="40" y="148" fill="#3D494A" font-family="Ubuntu Mono, monospace" font-size="10">0 s</text>
+                <text x="355" y="148" fill="#3D494A" font-family="Ubuntu Mono, monospace" font-size="10">60 s</text>
+                <text x="655" y="148" fill="#3D494A" font-family="Ubuntu Mono, monospace" font-size="10">120 s</text>
+              </svg>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Right 4 Columns: Ranked Suspects + AI Technician Assistant -->
+        <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+
+          <!-- Top-3 Ranked Suspect Segments -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-xs">
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Top-3 Ranked Suspects</h2>
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">MATCHED FILTER</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <!-- Rank 1 -->
+              <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span id="rank1-name" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">#1 Branch B2 (SEG-BR-02)</span>
+                  <span id="rank1-score" class="font-mono text-mono-sm text-light-error font-bold" data-design-text-token="mono-sm">0.92</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
+                  <div id="rank1-bar" class="h-full bg-light-error rounded-full" style="width: 92%"></div>
+                </div>
+                <span id="rank1-detail" class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">SHAP driver: ONT 09–16 (+0.84)</span>
+              </div>
+
+              <!-- Rank 2 -->
+              <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span id="rank2-name" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">#2 Primary Feeder (SEG-FD-01)</span>
+                  <span id="rank2-score" class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">0.24</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
+                  <div id="rank2-bar" class="h-full bg-light-secondary rounded-full" style="width: 24%"></div>
+                </div>
+                <span id="rank2-detail" class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Diluted by 24 quiet ONTs on B1, B3, B4</span>
+              </div>
+
+              <!-- Rank 3 -->
+              <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span id="rank3-name" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">#3 Drop ONT-12 (SEG-DR-12)</span>
+                  <span id="rank3-score" class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">0.11</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
+                  <div id="rank3-bar" class="h-full bg-light-secondary rounded-full" style="width: 11%"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- AI Technician Assistant -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">smart_toy</span>
+              </span>
+              <div>
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">AI Technician Assistant</h2>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">PLAIN-LANGUAGE RCA + ALTIPLANO PAYLOAD</p>
+              </div>
+            </header>
+
+            <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md">
+              <p id="ai-assistant-text" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                Detected correlated 0.08 dB Rx power variance across ONTs 09–16 behind 1:8 Splitter B2. Primary suspect is shared fiber segment SEG-BR-02. Recommended action: inspect splice closure at Cabinet B2 before testing individual subscriber drops.
+              </p>
+            </div>
+
+            <!-- Interactive Quick-Ask AI Prompts -->
+            <div class="flex flex-wrap gap-gutter-xs">
+              <button type="button" data-ai-q="shap" class="ai-q-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                Explain SHAP score
+              </button>
+              <button type="button" data-ai-q="baseline" class="ai-q-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                Why baseline missed it
+              </button>
+              <button type="button" data-ai-q="ticket" class="ai-q-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                Altiplano JSON ticket
+              </button>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span id="ticket-status" class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">READY FOR DISPATCH</span>
+              <button id="dispatch-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Create Altiplano Ticket</span>
+              </button>
+            </footer>
+          </article>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const data = {
+        healthy: {
+          scoreKpi: '0%',
+          latencyKpi: '--',
+          pofKpi: '3,120',
+          statusText: 'ALL SEGMENTS HEALTHY',
+          statusClass: 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm',
+          feeder: '#00666C',
+          b2: '#00666C',
+          b2Fill: '#FFFFFF',
+          b2Stroke: '#BCC9CA',
+          ontB2Color: '#0D7A5F',
+          ontB2Text: 'ONT 09-16 · z=0.29',
+          ontB2TxtColor: '#3D494A',
+          ontB3Color: '#0D7A5F',
+          ontB3Text: 'ONT 17-24 · z=0.24',
+          traceZ: '40,120 120,118 200,121 280,119 360,120 440,117 520,121 600,118 680,119',
+          tracePof: '40,124 120,123 200,125 280,124 360,124 440,122 520,124 600,123 680,124',
+          r1Name: '#1 No Active Fault', r1Score: '0.02', r1Width: '2%', r1Detail: 'All 32 ONTs within normal noise floor',
+          r2Name: '#2 Branch B2 (SEG-BR-02)', r2Score: '0.01', r2Width: '1%', r2Detail: 'Baseline nominal',
+          r3Name: '#3 Primary Feeder (SEG-FD-01)', r3Score: '0.01', r3Width: '1%',
+          aiText: 'All 32 ONTs and the ESP32 POF bench node are within calibrated 1% false-alarm thresholds. No fault localization action needed.'
+        },
+        branch: {
+          scoreKpi: '92%',
+          latencyKpi: '8.0 s',
+          pofKpi: '2,840',
+          statusText: 'SEG-BR-02 LOCALIZED',
+          statusClass: 'inline-flex items-center px-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm',
+          feeder: '#00666C',
+          b2: '#BA1A1A',
+          b2Fill: '#FFDAD6',
+          b2Stroke: '#BA1A1A',
+          ontB2Color: '#BA1A1A',
+          ontB2Text: 'ONT 09-16 · z=4.18',
+          ontB2TxtColor: '#93000A',
+          ontB3Color: '#0D7A5F',
+          ontB3Text: 'ONT 17-24 · z=0.24',
+          traceZ: '40,118 120,115 200,120 280,114 355,117 375,78 400,38 450,32 520,35 600,30 680,33',
+          tracePof: '40,124 120,122 200,125 280,123 360,124 440,121 520,123 600,122 680,124',
+          r1Name: '#1 Branch B2 (SEG-BR-02)', r1Score: '0.92', r1Width: '92%', r1Detail: 'SHAP driver: ONT 09–16 (+0.84)',
+          r2Name: '#2 Primary Feeder (SEG-FD-01)', r2Score: '0.24', r2Width: '24%', r2Detail: 'Diluted by 24 quiet ONTs on B1, B3, B4',
+          r3Name: '#3 Drop ONT-12 (SEG-DR-12)', r3Score: '0.11', r3Width: '11%',
+          aiText: 'Detected correlated 0.08 dB Rx power variance across ONTs 09–16 behind 1:8 Splitter B2. Primary suspect is shared fiber segment SEG-BR-02. Recommended action: inspect splice closure at Cabinet B2 before testing individual subscriber drops.'
+        },
+        drop: {
+          scoreKpi: '83%',
+          latencyKpi: '21.0 s',
+          pofKpi: '3,115',
+          statusText: 'SINGLE-ONT DROP',
+          statusClass: 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-sm',
+          feeder: '#00666C',
+          b2: '#00666C',
+          b2Fill: '#FFFFFF',
+          b2Stroke: '#BCC9CA',
+          ontB2Color: '#0D7A5F',
+          ontB2Text: 'ONT 09-16 · z=0.31',
+          ontB2TxtColor: '#3D494A',
+          ontB3Color: '#7B5500',
+          ontB3Text: 'ONT-19 ONLY · z=4.45',
+          traceZ: '40,120 120,118 200,121 280,119 360,120 420,92 480,68 540,54 620,52 680,50',
+          tracePof: '40,124 120,123 200,125 280,124 360,124 440,122 520,124 600,123 680,124',
+          r1Name: '#1 Drop ONT-19 (SEG-DR-19)', r1Score: '0.83', r1Width: '83%', r1Detail: 'Single ONT affected · Topology gain: 0%',
+          r2Name: '#2 Branch B3 (SEG-BR-03)', r2Score: '0.14', r2Width: '14%', r2Detail: '7 sibling ONTs on B3 remain quiet',
+          r3Name: '#3 Primary Feeder (SEG-FD-01)', r3Score: '0.04', r3Width: '4%',
+          aiText: 'Honest boundary: Only ONT-19 shows elevated variance while sibling ONTs 17–24 on Branch B3 remain quiet. Topology adds no advantage for single-drop faults; inspect subscriber drop cable.'
+        },
+        pof: {
+          scoreKpi: '96%',
+          latencyKpi: '3.2 s',
+          pofKpi: '1,420',
+          statusText: 'POF BEND ALERT',
+          statusClass: 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-sm',
+          feeder: '#00666C',
+          b2: '#7B5500',
+          b2Fill: '#FFEED9',
+          b2Stroke: '#7B5500',
+          ontB2Color: '#0D7A5F',
+          ontB2Text: 'ONT 09-16 · z=0.35',
+          ontB2TxtColor: '#3D494A',
+          ontB3Color: '#0D7A5F',
+          ontB3Text: 'ONT 17-24 · z=0.24',
+          traceZ: '40,120 120,118 200,121 280,119 360,120 440,117 520,121 600,118 680,119',
+          tracePof: '40,124 120,122 200,125 280,123 355,124 375,65 410,28 480,26 560,29 680,28',
+          r1Name: '#1 Cabinet B2 POF Node', r1Score: '0.96', r1Width: '96%', r1Detail: 'BENCH PROTOTYPE: Photodiode intensity -54%',
+          r2Name: '#2 Branch B2 (SEG-BR-02)', r2Score: '0.32', r2Width: '32%', r2Detail: 'Awaiting downstream ONT variance',
+          r3Name: '#3 Primary Feeder (SEG-FD-01)', r3Score: '0.05', r3Width: '5%',
+          aiText: 'BENCH PROTOTYPE ALERT: ESP32 POF photodiode intensity dropped from 3,120 to 1,420 ADC counts at Cabinet B2 while DS18B20 temperature remained stable—confirming mechanical microbend.'
+        }
+      };
+
+      const aiResponses = {
+        shap: 'SHAP breakdown: 8 of 8 ONTs behind Splitter B2 contributed +0.105 average positive score each, yielding +0.84 combined evidence for SEG-BR-02, while B1/B3/B4 contributed -0.02.',
+        baseline: 'Why baseline missed it: Per-ONT thresholding can only name individual ONT drops (0% Top-1 on feeder/branch faults in 1,500 simulated trials). It cannot group correlated fluctuations onto a shared parent segment.',
+        ticket: 'Altiplano Ticket Payload: {"suspect_segment": "SEG-BR-02", "confidence": 0.92, "affected_onts": ["ONT-09..ONT-16"], "provenance": "SIMULATED", "action": "dispatch_cabinet_b2"}'
+      };
+
+      document.querySelectorAll('.noc-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-noc-scenario');
+          const d = data[key];
+          if (!d) return;
+
+          document.querySelectorAll('.noc-btn').forEach(b => {
+            b.className = 'noc-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm transition-colors duration-state-change';
+          });
+          btn.className = 'noc-btn px-gutter-md py-gutter-xs rounded-full border border-light-primary bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change';
+
+          document.getElementById('noc-score-kpi').textContent = d.scoreKpi;
+          document.getElementById('noc-latency-kpi').textContent = d.latencyKpi;
+          document.getElementById('noc-pof-kpi').textContent = d.pofKpi;
+
+          const mapStatus = document.getElementById('noc-map-status');
+          mapStatus.textContent = d.statusText;
+          mapStatus.className = d.statusClass;
+
+          document.getElementById('noc-feeder').setAttribute('stroke', d.feeder);
+          document.getElementById('noc-b2').setAttribute('stroke', d.b2);
+          document.getElementById('noc-node-b2').setAttribute('fill', d.b2Fill);
+          document.getElementById('noc-node-b2').setAttribute('stroke', d.b2Stroke);
+          document.getElementById('noc-ont-b2').setAttribute('fill', d.ontB2Color);
+          document.getElementById('noc-ont-b2-txt').textContent = d.ontB2Text;
+          document.getElementById('noc-ont-b2-txt').setAttribute('fill', d.ontB2TxtColor);
+          document.getElementById('noc-ont-b3').setAttribute('fill', d.ontB3Color);
+          document.getElementById('noc-ont-b3-txt').textContent = d.ontB3Text;
+
+          document.getElementById('noc-trace-z').setAttribute('points', d.traceZ);
+          document.getElementById('noc-trace-pof').setAttribute('points', d.tracePof);
+
+          document.getElementById('rank1-name').textContent = d.r1Name;
+          document.getElementById('rank1-score').textContent = d.r1Score;
+          document.getElementById('rank1-bar').style.width = d.r1Width;
+          document.getElementById('rank1-detail').textContent = d.r1Detail;
+
+          document.getElementById('rank2-name').textContent = d.r2Name;
+          document.getElementById('rank2-score').textContent = d.r2Score;
+          document.getElementById('rank2-bar').style.width = d.r2Width;
+          document.getElementById('rank2-detail').textContent = d.r2Detail;
+
+          document.getElementById('rank3-name').textContent = d.r3Name;
+          document.getElementById('rank3-score').textContent = d.r3Score;
+          document.getElementById('rank3-bar').style.width = d.r3Width;
+
+          document.getElementById('ai-assistant-text').textContent = d.aiText;
+        });
+      });
+
+      document.querySelectorAll('.ai-q-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = btn.getAttribute('data-ai-q');
+          if (aiResponses[q]) {
+            document.getElementById('ai-assistant-text').textContent = aiResponses[q];
+          }
+        });
+      });
+
+      document.getElementById('dispatch-btn').addEventListener('click', () => {
+        document.getElementById('ticket-status').textContent = 'TICKET #ALT-2026-884 QUEUED';
+      });
+    })();
+  </script>
+
+
+</body></html>

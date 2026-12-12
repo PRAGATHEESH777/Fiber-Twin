@@ -1,0 +1,6 @@
+{
+  "name": "FiberTwin AI Workbench",
+  "description": "Live fault localization dashboard for 1:32 two-stage PON networks with matched-filter suspect ranking, sliding-window variance Z-score traces, ESP32 POF sensor telemetry, and AI technician RCA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
